@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedidos Zona Amarilla</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f2d750;
+}
+
+header{
+background:#080807;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+.promo-container{
+background:#ffcc00;
+overflow:hidden;
+white-space:nowrap;
+padding:12px 0;
+font-weight:bold;
+}
+
+.promo-text{
+display:inline-block;
+animation:marquee 15s linear infinite;
+}
+
+@keyframes marquee{
+0%{transform:translateX(-100%);}
+100%{transform:translateX(100vw);}
+}
+
+.hero{
+height:350px;
+background:url('https://i.postimg.cc/wTsDTQPM/miha-rekar-ISVt-BKNh-J2g-unsplash.jpg') center center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.hero h1{
+background:rgba(0,0,0,.6);
+color:white;
+padding:20px;
+border-radius:10px;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:40px 0;
+}
+
+h2{
+margin:30px 0 15px;
+color:#333;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card2{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card2:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card2 img{
+width:50%;
+height:180px;
+object-fit:cover;
+}
+
+
+
+
+
+
+.card-content{
+padding:15px;
+}
+
+.price{
+font-size:22px;
+font-weight:bold;
+color:#d62828;
+margin:10px 0;
+}
+
+button{
+background:#d62828;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#b71c1c;
+}
+
+.cart{
+background:white;
+padding:20px;
+margin-top:40px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+
+.cantidad{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.cantidad button{
+width:35px;
+height:35px;
+padding:0;
+font-size:18px;
+border-radius:50%;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:10px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.total{
+font-size:28px;
+font-weight:bold;
+color:#d62828;
+margin-top:20px;
+}
+
+.whatsapp{
+width:100%;
+background:#25D366;
+margin-top:15px;
+font-size:18px;
+}
+
+.limpiar{
+width:100%;
+background:#6c757d;
+margin-top:10px;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>ZONA AMARILLA</h1>
+<p>Pedidos en Línea</p>
+</header>
+
+<div class="promo-container">
+<div class="promo-text">
+🎉 APROVECHA NUESTRA PROMO DEL DÍA 🎉
+               Envío *zona centro $10, periferia $15 |
+		¡Ordena ahora!
+</div>
+</div>
+
+<section class="hero">
+<h1>De tu Zona favorita hasta tu puerta</h1>
+</section>
+
+<div class="container">
+
+<h2>Menú</h2>
+
+<div class="menu">
+
+<!-- 1 -->
+<div class="card">
+<img src="https://i.postimg.cc/VLX9CXWJ/bbq.png">
+<div class="card-content">
+<h3>BBQ o Habanero </h3>
+<p>Arrachera c/ queso amarillo, aros de cebolla y Salsa BBQ o Habanero.</p>
+<div class="price">$130</div>
+<button onclick="agregar('BBQ o Habanero',130)">
+Agregar
+</button>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="card">
+<img src="https://i.postimg.cc/Pr1bw1Qv/tocino.png">
+<div class="card-content">
+<h3>Tocino</h3>
+<p>Arrachera con Tocino, queso crema, jalapeños y cebolla carmelizada.</p>
+<div class="price">$95</div>
+<button onclick="agregar('Tocino',95)">
+Agregar
+</button>
+</div>
+</div>
+
+
+
+<!-- 3 -->
+<div class="card">
+<img src="https://i.postimg.cc/RVw1HwLh/chester.png">
+<div class="card-content">
+<h3>Chester</h3>
+<p>Carne arrachera con mermelada de tocino y queso cheddar.</p>
+<div class="price">$120</div>
+<button onclick="agregar('Chester',120)">
+Agregar
+</button>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="card">
+<img src="https://i.postimg.cc/Kvt7MtDZ/medusa.png">
+<div class="card-content">
+<h3>Medusa</h3>
+<p>Arrachera c/ queso crema, aderezo Ranch, y Zarzamora.</p>
+<div class="price">$120</div>
+<button onclick="agregar('Medusa',120)">
+Agregar
+</button>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="card">
+<img src="https://i.postimg.cc/hPV8dV1g/kiki.png">
+<div class="card-content">
+<h3>Ki ki </h3>
+<p>Papa rellena horneada, relleno de queso manchego, carne asada.</p>
+<div class="price">$115</div>
+<button onclick="agregar('Ki Ki',115)">
+Agregar
+</button>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="card">
+<img src="https://i.postimg.cc/zXTwgTF8/kui.png">
+<div class="card-content">
+<h3>Kui Kui </h3>
+<p>Con mermelada de tocino, queso manchego, parmesano y papas.</p>
+<div class="price">$85</div>
+<button onclick="agregar('Kui Kui',85)">
+Agregar
+</button>
+</div>
+</div>
+
+
+<!-- 7 -->
+<div class="card">
+<img src="https://i.postimg.cc/Hsb0yb9x/milka.png">
+<div class="card-content">
+<h3>Milka Dogo</h3>
+<p>Con salsa tipo pizza, queso mozarella y especias.</p>
+<div class="price">$80</div>
+<button onclick="agregar('Milka Dogo',80)">
+Agregar
+</button>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="card">
+<img src="https://i.postimg.cc/RVw1HwLt/monchi.png">
+<div class="card-content">
+<h3>Monchi Dogo</h3>
+<p>Con salchicha envuelta con tocino americano, chorizo y jalapeños.</p>
+<div class="price">$80</div>
+<button onclick="agregar('Monchi Dogo',80)">
+Agregar
+</button>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="card">
+<img src="https://i.postimg.cc/ZK6Pd6x0/papas.png">
+<div class="card-content">
+<h3>Papas A la francesa</h3>
+<div class="price">$40</div>
+<button onclick="agregar('Papas A la francesa',40)">
+Agregar
+</button>
+</div>
+</div>
+
+
+<!-- 10 -->
+<div class="card">
+<img src="https://i.postimg.cc/5N85C8S6/flaming.png">
+<div class="card-content">
+<h3>Papas Flaming</h3>
+<p>Orden de 6 piezas.</p>
+<div class="price">$89</div>
+<button onclick="agregar('Papas Flaming',89)">
+Agregar
+</button>
+</div>
+</div>
+
+
+
+<!-- 11 -->
+<div class="card">
+<img src="https://i.postimg.cc/ydw9JNJs/bombaspapa.png">
+<div class="card-content">
+<h3>Bombas de Papa</h3>
+<p>Orden de 6 piezas.</p>
+<div class="price">$89</div>
+<button onclick="agregar('Bombas de Papa',89)">
+Agregar
+</button>
+</div>
+</div>
+
+
+
+
+
+</div>
+
+<h2>Bebidas</h2>
+
+<div class="menu">
+
+<div class="card2">
+<img src="https://i.postimg.cc/nz9hgY3S/coca.jpg">
+<div class="card-content">
+<h3>Coca-Cola 600ml</h3>
+<div class="price">$25</div>
+<button onclick="agregar('Coca-Cola 600ml',25)">Agregar</button>
+</div>
+</div>
+
+<div class="card2">
+<img src="https://i.postimg.cc/fLSRpj8r/fanta.jpg">
+<div class="card-content">
+<h3>Fanta Naranja 300 ml</h3>
+<div class="price">$15</div>
+<button onclick="agregar('Fanta Naranja 300 ml',15)">Agregar</button>
+</div>
+</div>
+
+<div class="card2">
+<img src="https://i.postimg.cc/Pxv59zSF/sprite.jpg">
+<div class="card-content">
+<h3>Sprite 300ml</h3>
+<div class="price">$15</div>
+<button onclick="agregar('Sprite 300 ml',15)">Agregar</button>
+</div>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>Tu Pedido</h2>
+
+<div id="lista"></div>
+
+<label>Nombre</label>
+<input type="text" id="cliente">
+
+<label>Dirección</label>
+<input type="text" id="direccion">
+
+<label>Entrega</label>
+<select id="envio" onchange="calcular()">
+<option value="0">Recoger en sucursal</option>
+<option value="10">Zona Centro $10</option>
+<option value="15">Zona Periférica $15</option>
+</select>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<button class="whatsapp" onclick="enviarWhatsapp()">
+📲 Enviar Pedido por WhatsApp
+</button>
+
+<button class="limpiar" onclick="limpiarPedido()">
+🗑 Limpiar Pedido
+</button>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Zona amarilla
+</footer>
+
+<script>
+
+let carrito=[];
+
+function agregar(nombre,precio){
+
+let producto=carrito.find(
+item=>item.nombre===nombre
+);
+
+if(producto){
+
+producto.cantidad++;
+
+}else{
+
+carrito.push({
+nombre:nombre,
+precio:precio,
+cantidad:1
+});
+
+}
+
+mostrar();
+
+}
+
+function aumentar(nombre){
+
+let producto=carrito.find(
+item=>item.nombre===nombre
+);
+
+producto.cantidad++;
+
+mostrar();
+
+}
+
+function disminuir(nombre){
+
+let producto=carrito.find(
+item=>item.nombre===nombre
+);
+
+if(producto){
+
+producto.cantidad--;
+
+if(producto.cantidad<=0){
+
+carrito=carrito.filter(
+item=>item.nombre!==nombre
+);
+
+}
+
+}
+
+mostrar();
+
+}
+
+function mostrar(){
+
+let lista=document.getElementById("lista");
+
+lista.innerHTML="";
+
+carrito.forEach(item=>{
+
+lista.innerHTML+=`
+
+<div class="cart-item">
+
+<div>
+<strong>${item.nombre}</strong><br>
+$${item.precio} c/u
+</div>
+
+<div class="cantidad">
+
+<button onclick="disminuir('${item.nombre}')">-</button>
+
+<span>${item.cantidad}</span>
+
+<button onclick="aumentar('${item.nombre}')">+</button>
+
+</div>
+
+<div>
+$${item.precio*item.cantidad}
+</div>
+
+</div>
+
+`;
+
+});
+
+calcular();
+
+}
+
+function calcular(){
+
+let subtotal=0;
+
+carrito.forEach(item=>{
+
+subtotal+=item.precio*item.cantidad;
+
+});
+
+let envio=parseInt(
+document.getElementById("envio").value
+);
+
+let total=subtotal+envio;
+
+document.getElementById("total").innerText=total;
+
+}
+
+function limpiarPedido(){
+
+if(confirm("¿Deseas vaciar el pedido?")){
+
+carrito=[];
+
+document.getElementById("lista").innerHTML="";
+
+document.getElementById("total").innerText="0";
+
+}
+
+}
+
+function enviarWhatsapp(){
+
+let cliente=
+document.getElementById("cliente").value;
+
+let direccion=
+document.getElementById("direccion").value;
+
+let pedido="*NUEVO PEDIDO*%0A%0A";
+
+pedido+="Cliente: "+cliente+"%0A";
+pedido+="Dirección: "+direccion+"%0A%0A";
+
+carrito.forEach(item=>{
+
+pedido+="• "+item.nombre+
+" x"+item.cantidad+
+" = $"+
+(item.precio*item.cantidad)+
+"%0A";
+
+});
+
+pedido+="%0A";
+pedido+="TOTAL: $"+
+document.getElementById("total").innerText;
+
+window.open(
+"https://wa.me/522941269350?text="+pedido,
+"_blank"
+);
+
+}
+
+</script>
+
+</body>
+</html>
